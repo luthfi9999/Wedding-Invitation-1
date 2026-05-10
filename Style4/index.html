@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>💌 Anggy & Yasmine's Wedding Invitation 💕</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@400;700&family=Sacramento&family=Lora:wght@300;400;500&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Lora", serif;
+        background: linear-gradient(
+          -45deg,
+          #ff9a9e 0%,
+          #fecfef 25%,
+          #fecfef 26%,
+          #fad0c4 50%,
+          #fad0c4 51%,
+          #ffd1ff 75%,
+          #a8edea 100%
+        );
+        background-size: 400% 400%;
+        animation: gradientShift 15s ease infinite;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+
+        50% {
+          background-position: 100% 50%;
+        }
+
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="heartGrad"><stop offset="0%" stop-color="%23ff6b9d"/><stop offset="100%" stop-color="%23c44569"/></radialGradient></defs><circle cx="20" cy="20" r="2" fill="url(%23heartGrad)" opacity="0.3"/><circle cx="80" cy="30" r="1.5" fill="url(%23heartGrad)" opacity="0.4"/><circle cx="40" cy="70" r="1.8" fill="url(%23heartGrad)" opacity="0.35"/><circle cx="90" cy="80" r="1.2" fill="url(%23heartGrad)" opacity="0.3"/></svg>')
+          repeat;
+        animation: floatHearts 20s linear infinite;
+        z-index: -1;
+      }
+
+      @keyframes floatHearts {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+
+        10% {
+          opacity: 1;
+        }
+
+        90% {
+          opacity: 1;
+        }
+
+        100% {
+          transform: translateY(-100px) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* ENVELOPE ANIMATION */
+      .envelope-container {
+        perspective: 1000px;
+        position: relative;
+        width: 100vw;
+        max-width: 460px;
+        height: 100vh;
+        max-height: 700px;
+        background: transparent;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        overflow: visible;
+      }
+
+      .envelope {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        animation: envelopeSlideIn 1.5s ease-out 0.5s forwards;
+        opacity: 0;
+        cursor: pointer;
+        background: transparent;
+        z-index: 50;
+        outline: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        border-radius: 24px 24px 0 0;
+      }
+
+      @keyframes envelopeSlideIn {
+        0% {
+          opacity: 0;
+          transform: translateY(100px) rotateX(20deg) scale(0.8);
+        }
+
+        100% {
+          opacity: 1;
+          transform: translateY(0) rotateX(0deg) scale(1);
+        }
+      }
+
+      .envelope-front,
+      .envelope-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          #ff9a9e 0%,
+          #fecfef 50%,
+          #fad0c4 100%
+        );
+        border-radius: 24px 24px 0 0;
+        box-shadow:
+          0 30px 60px rgba(255, 107, 107, 0.4),
+          0 0 40px rgba(255, 182, 193, 0.3);
+        backface-visibility: hidden;
+        transition: background 0.3s ease;
+        z-index: 3;
+      }
+
+      .envelope-back {
+        background: linear-gradient(135deg, #ff6b9d 0%, #ff9a9e 100%);
+        z-index: 1;
+        border-radius: 24px 24px 0 0;
+      }
+
+      .envelope-front {
+        z-index: 4;
+        border-radius: 24px 24px 0 0;
+      }
+
+      .envelope-flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 45%;
+        background: linear-gradient(-45deg, #ff6b9d 0%, #ff1744 100%);
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        transform-origin: top;
+        transition: all 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        box-shadow: 0 10px 30px rgba(255, 107, 107, 0.5);
+        z-index: 5;
+        border-radius: 24px 24px 0 0;
+      }
+
+      .envelope-address {
+        position: absolute;
+        top: 40%;
+        left: 15%;
+        right: 15%;
+        text-align: center;
+        color: white;
+        font-family: "Sacramento", cursive;
+        font-size: 1.8em;
+        text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        animation: addressGlow 2s ease-in-out infinite alternate;
+        z-index: 6;
+        user-select: none;
+        pointer-events: none;
+        transform: translateY(-10%);
+      }
+
+      @keyframes addressGlow {
+        from {
+          text-shadow:
+            0 4px 15px rgba(0, 0, 0, 0.5),
+            0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        to {
+          text-shadow:
+            0 4px 15px rgba(0, 0, 0, 0.5),
+            0 0 25px rgba(255, 255, 255, 0.8);
+        }
+      }
+
+      .stamp {
+        position: absolute;
+        top: 15%;
+        right: 10%;
+        width: 50px;
+        height: 50px;
+        background: radial-gradient(
+          circle,
+          #ffd700 0%,
+          #ffed4e 50%,
+          #ff6b9d 100%
+        );
+        border-radius: 50% 20% 50% 20%;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        animation: stampBounce 2s ease-in-out infinite;
+        z-index: 7;
+        user-select: none;
+        pointer-events: none;
+      }
+
+      .stamp::after {
+        content: "💕";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 1.4em;
+      }
+
+      @keyframes stampBounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+
+      /* INVITATION REVEAL */
+      .invitation {
+        position: fixed;
+        top: 5vh;
+        left: 50%;
+        transform: translateX(-50%) rotateX(-90deg);
+        width: 90vw;
+        max-width: 460px;
+        height: 90vh;
+        background: linear-gradient(135deg, #ffefef, #ffd7dc);
+        backdrop-filter: blur(25px);
+        border-radius: 24px;
+        box-shadow: 0 35px 70px rgba(255, 107, 107, 0.35);
+        opacity: 0;
+        padding: 20px 24px 20px 24px;
+        overflow-y: auto;
+        transform-style: preserve-3d;
+        z-index: 20;
+        box-sizing: border-box !important;
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+        transition: all 1.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.8s;
+      }
+
+      .invitation.open {
+        opacity: 1;
+        transform: translateX(-50%) rotateX(0);
+        overflow-y: auto;
+        top: 5vh;
+      }
+
+      /* Scrollbar styling */
+      .invitation::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .invitation::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      .invitation::-webkit-scrollbar-thumb {
+        background: #ff6b9d;
+        border-radius: 20px;
+      }
+
+      .invitation-content {
+        opacity: 0;
+        animation: fadeInContent 1s ease-out 2.5s forwards;
+      }
+
+      @keyframes fadeInContent {
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* Invitation content refined styling */
+      .hero {
+        position: relative;
+        height: auto;
+        margin: -40px -24px 40px -24px;
+        padding: 50px 0 30px 0;
+        border-radius: 24px 24px 0 0;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 107, 107, 0.95),
+          rgba(255, 182, 193, 0.9)
+        );
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(255, 100, 120, 0.5);
+        user-select: none;
+      }
+
+      .hero h1 {
+        font-family: "Sacramento", cursive;
+        font-size: clamp(2.8rem, 7vw, 3.7rem);
+        margin-bottom: 8px;
+        text-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+        line-height: 1.2 !important;
+        background: linear-gradient(45deg, #fff, #ffebee);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: heartbeat 2s ease-in-out infinite;
+        user-select: none;
+        word-break: break-word;
+        letter-spacing: 0.02em;
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+
+        50% {
+          transform: scale(1.03);
+        }
+      }
+
+      .hero-subtitle {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(1rem, 4vw, 1.6rem);
+        opacity: 0.95;
+      }
+
+      .content {
+        text-align: center;
+        line-height: 1.7;
+        padding-bottom: 30px;
+        color: #5a2f3a;
+        max-width: 95vw;
+        margin: 0 auto;
+        font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+      }
+
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.8rem, 5vw, 2.6rem);
+        background: linear-gradient(45deg, #ff6b9d, #ff9a9e);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin: 45px 0 30px;
+        user-select: none;
+        line-height: 1.1;
+      }
+
+      .couple-photo {
+        width: clamp(120px, 35vw, 220px);
+        height: clamp(120px, 35vw, 220px);
+        border-radius: 50%;
+        object-fit: cover;
+        margin: 28px auto 15px;
+        border: 7px solid;
+        border-image: linear-gradient(45deg, #ff6b9d, #ff9a9e) 1;
+        box-shadow: 0 22px 48px rgba(255, 107, 107, 0.5);
+        animation: photoFloat 6s ease-in-out infinite;
+        user-select: none;
+      }
+
+      @keyframes photoFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+
+      .love-story,
+      .bio-section,
+      .rsvp-section {
+        background: rgba(255, 255, 255, 0.88);
+        border-radius: 20px;
+        padding: 28px 30px 28px 30px;
+        margin: 30px auto;
+        box-shadow: 0 8px 20px rgba(255, 107, 107, 0.25);
+        max-width: 100%;
+        color: #723342;
+        font-size: clamp(0.9rem, 3vw, 1rem);
+      }
+
+      .love-story h3 {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(1.6rem, 5vw, 2.1rem);
+        color: #ff6b9d;
+        margin-bottom: 25px;
+        user-select: none;
+        line-height: 1.1;
+      }
+
+      .bio-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+        margin-top: 20px;
+        user-select: text;
+      }
+
+      .person-photo {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin: 0 auto 20px;
+        border: 5px solid rgba(255, 107, 107, 0.6);
+        transition: all 0.3s ease;
+        box-shadow: 0 12px 30px rgba(255, 107, 107, 0.3);
+      }
+
+      .person-photo:hover {
+        transform: scale(1.1);
+        box-shadow: 0 20px 40px rgba(255, 107, 107, 0.5);
+      }
+
+      .bio-grid div {
+        font-size: 1em;
+        font-weight: 500;
+        text-align: center;
+        color: #a54264;
+      }
+
+      .bio-grid div p {
+        margin-top: 10px;
+        font-weight: 400;
+        font-size: 1rem;
+        color: #80314f;
+        font-style: italic;
+        line-height: 1.5;
+      }
+
+      .rsvp-section {
+        padding-bottom: 40px;
+      }
+
+      .rsvp-buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 28px;
+      }
+
+      .rsvp-btn {
+        background: linear-gradient(45deg, #ff6b9d, #ff8e8e);
+        color: white;
+        border: none;
+        padding: 16px 38px;
+        font-size: 1.25rem;
+        font-family: "Dancing Script", cursive;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        box-shadow: 0 14px 35px rgba(255, 107, 157, 0.45);
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        font-weight: 400;
+        user-select: none;
+        white-space: nowrap;
+        max-width: 100%;
+        justify-content: center;
+      }
+
+      .rsvp-btn:hover {
+        transform: translateY(-6px) scale(1.07);
+        box-shadow: 0 22px 48px rgba(255, 107, 157, 0.68);
+      }
+
+      .rsvp-btn.secondary {
+        background: linear-gradient(45deg, #48dbfb, #0abde3);
+        box-shadow: 0 14px 35px rgba(72, 219, 251, 0.45);
+      }
+
+      .footer {
+        padding: 24px 15px 32px;
+        text-align: center;
+        background: linear-gradient(135deg, #ff6b9d, #ff9a9e);
+        color: white;
+        border-radius: 20px;
+        margin: 30px auto 0;
+        max-width: 100%;
+        font-family: "Dancing Script", cursive;
+        font-size: 1.4rem;
+        box-shadow: 0 10px 25px rgba(255, 100, 140, 0.7);
+        user-select: none;
+        line-height: 1.3;
+      }
+
+      /* Accessibility focus style */
+      .envelope:focus {
+        outline: 3px solid #ff6b9d;
+        outline-offset: 4px;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 460px) {
+        .bio-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .couple-photo {
+          width: 140px;
+          height: 140px;
+        }
+
+        .hero h1 {
+          margin-top: 5px;
+        }
+
+        .rsvp-buttons {
+          flex-direction: column;
+          gap: 18px;
+        }
+
+        .content {
+          font-size: 1rem;
+          max-width: 90vw;
+        }
+
+        .love-story,
+        .bio-section,
+        .rsvp-section,
+        .footer {
+          padding: 24px 18px;
+          margin: 24px 12px;
+        }
+
+        .envelope-container {
+          height: 85vh;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="envelope-container" role="main">
+      <!-- ENVELOPE -->
+      <div
+        class="envelope"
+        tabindex="0"
+        onclick="openEnvelope()"
+        aria-label="Open wedding invitation envelope"
+        role="button"
+        onkeydown="
+          if (event.key === 'Enter') {
+            openEnvelope();
+          }
+        "
+      >
+        <!-- Back -->
+        <div class="envelope-back"></div>
+
+        <!-- Front -->
+        <div class="envelope-front">
+          <div class="envelope-flap" id="flap"></div>
+          <div class="stamp"></div>
+          <div class="envelope-address">
+            Special Guest<br />
+            <span style="font-size: 1.8em; display: block"
+              >You're Invited!</span
+            >
+          </div>
+        </div>
+
+        <!-- INVITATION CARD (Hidden initially) -->
+        <div
+          class="invitation"
+          id="invitation"
+          aria-hidden="true"
+          role="document"
+        >
+          <div class="invitation-content">
+            <!-- Hero -->
+            <div class="hero">
+              <h1>Anggy &amp; Yasmine</h1>
+              <div class="hero-subtitle">are tying the knot!</div>
+            </div>
+
+            <!-- Content -->
+            <div class="content" tabindex="0">
+              <img
+                src="https://images.unsplash.com/photo-1519741497674-611481863552?w=300&h=300&fit=crop&crop=face"
+                alt="Anggy & Yasmine 💕"
+                class="couple-photo"
+              />
+
+              <h2 class="section-title">Our Magical Love Story ✨</h2>
+
+              <div class="love-story" aria-label="Love story">
+                <h3>💕 From spilled coffee to forever 💕</h3>
+                <p>
+                  Five years ago, Anggy accidentally poured her latte all over
+                  Yasmine's pristine white sneakers at our favorite coffee shop.
+                  Instead of getting mad, Yasmine laughed, called her "Latte
+                  Love," and bought her a new drink. That clumsy moment sparked
+                  the most beautiful adventure of our lives! 🌟
+                </p>
+                <p>
+                  We've danced through sunsets, survived IKEA marathons, and
+                  built a home filled with laughter and endless love. Now we're
+                  ready to say "I do" with you celebrating with us! 💃🕺
+                </p>
+              </div>
+
+              <div class="bio-section" aria-label="Bios">
+                <h2 class="section-title">The Lovebirds</h2>
+                <div class="bio-grid">
+                  <div>
+                    <img
+                      src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=160&h=160&fit=crop&crop=face"
+                      alt="Anggy 💖"
+                      class="person-photo"
+                    />
+                    <div
+                      style="
+                        font-family: &quot;Dancing Script&quot;, cursive;
+                        font-size: 1.8em;
+                        color: #ff6b9d;
+                        margin: 10px 0;
+                      "
+                    >
+                      Anggy
+                    </div>
+                    <div style="color: #e91e63; font-weight: 600">
+                      ✨ Creative Dreamer ✨
+                    </div>
+                    <p
+                      style="
+                        color: #80314f;
+                        margin-top: 10px;
+                        font-style: italic;
+                        line-height: 1.5;
+                      "
+                    >
+                      Sunrise hikes, vintage teacups, lavender scones, kitchen
+                      dance parties! 🌸
+                    </p>
+                  </div>
+                  <div>
+                    <img
+                      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&h=160&fit=crop&crop=face"
+                      alt="Yasmine 💙"
+                      class="person-photo"
+                    />
+                    <div
+                      style="
+                        font-family: &quot;Dancing Script&quot;, cursive;
+                        font-size: 1.8em;
+                        color: #ff6b9d;
+                        margin: 10px 0;
+                      "
+                    >
+                      Yasmine
+                    </div>
+                    <div style="color: #e91e63; font-weight: 600">
+                      ☕ Love Engineer ☕
+                    </div>
+                    <p
+                      style="
+                        color: #80314f;
+                        margin-top: 10px;
+                        font-style: italic;
+                        line-height: 1.5;
+                      "
+                    >
+                      Code wizard, espresso master, furniture builder, Anggy's
+                      biggest fan! 🛠️
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rsvp-section" aria-label="RSVP section">
+                <h2 class="section-title" style="color: #e91e63">
+                  Will you celebrate with us? 💃🕺
+                </h2>
+                <p
+                  style="font-size: 1.2em; color: #d32f2f; margin-bottom: 20px"
+                >
+                  RSVP by <strong>June 20th</strong> 🎉
+                </p>
+                <div class="rsvp-buttons">
+                  <a
+                    href="https://forms.gle/YOUR_FORM_HERE"
+                    class="rsvp-btn"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >💕 YES! I'm Coming! 💕</a
+                  >
+                  <a
+                    href="https://forms.gle/YOUR_REGRET_FORM"
+                    class="rsvp-btn secondary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >💔 Can't Make It</a
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="footer" aria-label="Footer">
+              <div style="font-size: 1.6em; margin-bottom: 15px">
+                456 Wedding Way, Romantic City
+              </div>
+              <div style="font-size: 2em; margin-top: 10px">
+                Forever Yours,<br />
+                Anggy &amp; Yasmine 💕💕💕
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function openEnvelope() {
+        const flap = document.getElementById("flap");
+        const invitation = document.getElementById("invitation");
+        const envelope = document.querySelector(".envelope");
+
+        // Animate flap opening
+        flap.style.transform = "rotateX(-120deg)";
+        flap.style.transition =
+          "transform 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)";
+
+        // Reveal invitation after flap opens
+        setTimeout(() => {
+          invitation.classList.add("open");
+          invitation.setAttribute("aria-hidden", "false");
+        }, 900);
+
+        // Prevent multiple clicks and reduce pointer for envelope front
+        envelope.style.pointerEvents = "none";
+      }
+
+      // Auto-open envelope after 3 seconds
+      setTimeout(() => {
+        if (!document.getElementById("invitation").classList.contains("open")) {
+          openEnvelope();
+        }
+      }, 3000);
+    </script>
+  </body>
+</html>

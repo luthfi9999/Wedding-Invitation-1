@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wedding Invitation - Anggy & Yasmine</title>
+    <style>
+      :root {
+        --primary: linear-gradient(
+          135deg,
+          #ff9a9e 0%,
+          #fecfef 50%,
+          #fecfef 100%
+        );
+        --accent: linear-gradient(135deg, #e91e63 0%, #ff6b9d 100%);
+        --text-dark: #2c3e50;
+        --text-light: #7f8c8d;
+        --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        --shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        --shadow-hover: 0 35px 70px rgba(0, 0, 0, 0.25);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        background: var(--bg-gradient);
+        color: var(--text-dark);
+        line-height: 1.6;
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+        position: relative;
+      }
+
+      /* Hero Section */
+      .hero {
+        background: var(--primary);
+        border-radius: 30px;
+        padding: 60px 40px;
+        text-align: center;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 40px;
+        box-shadow: var(--shadow);
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+      .couple-names {
+        font-size: clamp(3rem, 8vw, 6rem);
+        font-weight: 800;
+        font-family: "Playfair Display", serif;
+        margin-bottom: 10px;
+        background: linear-gradient(45deg, #fff 0%, #ffeef2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: glow 3s ease-in-out infinite alternate;
+      }
+      @keyframes glow {
+        0% {
+          filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+        }
+        100% {
+          filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.8));
+        }
+      }
+      .wedding-date {
+        font-size: clamp(1.2rem, 3vw, 1.8rem);
+        font-weight: 500;
+        opacity: 0.95;
+        margin-bottom: 20px;
+      }
+      .countdown {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+      .countdown-item {
+        text-align: center;
+        min-width: 60px;
+      }
+
+      /* Navigation - FIXED */
+      .nav {
+        position: sticky;
+        top: 20px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        border-radius: 50px;
+        padding: 15px 30px;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        box-shadow: var(--shadow);
+        z-index: 100;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+      }
+      .nav-btn {
+        background: none;
+        border: none;
+        padding: 12px 24px;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text-dark);
+        border-radius: 25px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+      .nav-btn.active,
+      .nav-btn:hover {
+        background: var(--accent);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      /* Sections - FIXED IDs */
+      .section {
+        background: white;
+        border-radius: 25px;
+        padding: 50px 40px;
+        margin-bottom: 40px;
+        box-shadow: var(--shadow);
+        display: none; /* Changed from opacity */
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease;
+      }
+      .section.active {
+        display: block !important;
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .section-title {
+        font-size: 2.5rem;
+        font-family: "Playfair Display", serif;
+        color: #e91e63;
+        text-align: center;
+        margin-bottom: 40px;
+        position: relative;
+      }
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: var(--accent);
+        border-radius: 2px;
+      }
+
+      /* Story Grid */
+      .story-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+      .bio-card {
+        background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        transition: transform 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .bio-card:hover {
+        transform: translateY(-10px);
+      }
+      .bio-photo {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin: 0 auto 20px;
+        border: 4px solid white;
+        box-shadow: 0 10px 30px rgba(233, 30, 99, 0.3);
+      }
+      .bio-name {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 10px;
+      }
+
+      /* Timeline */
+      .timeline {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: linear-gradient(to bottom, #ff9a9e, #e91e63);
+        transform: translateX(-50%);
+      }
+      .timeline-item {
+        display: flex;
+        align-items: center;
+        margin: 40px 0;
+        position: relative;
+      }
+      .timeline-item:nth-child(odd) {
+        flex-direction: row-reverse;
+      }
+      .timeline-content {
+        width: 45%;
+        padding: 25px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        position: relative;
+      }
+      .timeline-dot {
+        width: 20px;
+        height: 20px;
+        background: var(--accent);
+        border-radius: 50%;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        box-shadow: 0 0 0 4px white;
+      }
+      .timeline-date {
+        font-weight: 700;
+        color: #e91e63;
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+      }
+
+      /* Gallery */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+      }
+      .gallery-item {
+        aspect-ratio: 1;
+        border-radius: 20px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+        box-shadow: var(--shadow);
+      }
+      .gallery-item:hover {
+        transform: scale(1.05);
+      }
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Modal */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+      }
+      .modal img {
+        max-width: 90%;
+        max-height: 90%;
+        border-radius: 10px;
+      }
+      .close-modal {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        background: none;
+        border: none;
+        font-size: 3rem;
+        color: white;
+        cursor: pointer;
+      }
+
+      /* RSVP Form */
+      .rsvp-form {
+        max-width: 500px;
+        margin: 0 auto;
+      }
+      .form-group {
+        margin-bottom: 25px;
+        text-align: left;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--text-dark);
+      }
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+      }
+      .form-group:focus-within input,
+      .form-group:focus-within select,
+      .form-group:focus-within textarea {
+        border-color: #e91e63;
+      }
+      .submit-btn {
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 18px 40px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        border-radius: 50px;
+        cursor: pointer;
+        width: 100%;
+        transition: all 0.3s ease;
+      }
+      .submit-btn:hover {
+        transform: translateY(-3px);
+      }
+      .success-message {
+        background: #d4edda;
+        color: #155724;
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+        display: none;
+        font-size: 1.1rem;
+      }
+
+      /* Music Player - FIXED */
+      .music-player {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 70px;
+        height: 70px;
+        background: var(--accent);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+        z-index: 1000;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+        color: white;
+      }
+      .music-player:hover {
+        transform: scale(1.1);
+      }
+      .music-player.playing {
+        background: #4caf50;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+      .music-controls {
+        position: fixed;
+        bottom: 110px;
+        right: 30px;
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        display: none;
+        min-width: 280px;
+        text-align: center;
+      }
+      .music-title {
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: var(--text-dark);
+      }
+      .music-progress {
+        width: 100%;
+        height: 6px;
+        background: #e9ecef;
+        border-radius: 3px;
+        margin: 15px 0;
+        cursor: pointer;
+      }
+      .music-progress::-webkit-slider-thumb {
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        background: #e91e63;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+
+      /* Confetti */
+      .confetti {
+        position: fixed;
+        top: -10px;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 999;
+      }
+      .confetti-piece {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        animation: confetti-fall linear infinite;
+      }
+      @keyframes confetti-fall {
+        0% {
+          transform: translateY(-100vh) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(100vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .story-grid {
+          grid-template-columns: 1fr;
+        }
+        .timeline::before {
+          left: 30px;
+        }
+        .timeline-item {
+          flex-direction: column !important;
+        }
+        .timeline-content {
+          width: 100%;
+          margin-top: 20px;
+        }
+        .timeline-dot {
+          left: 30px;
+        }
+        .countdown {
+          gap: 10px;
+        }
+        .countdown-item {
+          min-width: 50px;
+        }
+        .nav {
+          gap: 8px;
+          padding: 10px 15px;
+        }
+        .nav-btn {
+          padding: 10px 16px;
+          font-size: 0.9rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="confetti" id="confetti"></div>
+
+    <div class="container">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-content">
+          <h1 class="couple-names">Anggy & Yasmine</h1>
+          <div class="wedding-date">Saturday, June 15, 2024 | 4:00 PM</div>
+          <p
+            style="
+              font-size: 1.3rem;
+              margin-bottom: 30px;
+              max-width: 600px;
+              margin-left: auto;
+              margin-right: auto;
+            "
+          >
+            Our love story becomes forever
+          </p>
+          <div class="countdown" id="countdown"></div>
+        </div>
+      </section>
+
+      <!-- Navigation -->
+      <nav class="nav">
+        <button class="nav-btn active" data-section="story">
+          💕 Our Story
+        </button>
+        <button class="nav-btn" data-section="timeline">⏳ Timeline</button>
+        <button class="nav-btn" data-section="gallery">📸 Gallery</button>
+        <button class="nav-btn" data-section="rsvp">✅ RSVP</button>
+        <button class="nav-btn" data-section="details">ℹ️ Details</button>
+      </nav>
+
+      <!-- FIXED: Correct Section IDs -->
+      <section class="section active" id="story">
+        <h2 class="section-title">Our Love Story</h2>
+        <div class="story-grid">
+          <div class="bio-card">
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face"
+              alt="Alex"
+              class="bio-photo"
+            />
+            <h3 class="bio-name">Anggy</h3>
+            <p>
+              <strong>Software Engineer</strong><br />Adventure seeker | Coffee
+              enthusiast
+            </p>
+            <p style="margin-top: 15px; font-style: italic">"Lorem Ipsum"</p>
+          </div>
+          <div class="bio-card">
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face"
+              alt="Sarah"
+              class="bio-photo"
+            />
+            <h3 class="bio-name">Yasmine</h3>
+            <p><strong>Graphic Designer</strong><br />Book lover | Plant mom</p>
+            <p style="margin-top: 15px; font-style: italic">"Lorem Ipsum"</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="timeline">
+        <h2 class="section-title">How We Met</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">June 2019</div>
+              <h4>First Meeting ☕</h4>
+              <p>
+                Coffee shop collision - literally. Alex spilled latte on Sarah's
+                sketchbook. Apology turned into 3-hour conversation.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">August 2020</div>
+              <h4>First Date 🌅</h4>
+              <p>
+                Sunset hike. Sarah brought sketchbook, Alex brought bad jokes.
+                Stars aligned.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">March 2022</div>
+              <h4>Moved In Together 🏡</h4>
+              <p>Plant collection meets tech gadgets. Chaos and harmony.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">December 2023</div>
+              <h4>The Proposal 💍</h4>
+              <p>
+                Paris, under the Eiffel Tower. Alex got down on one knee (after
+                practicing 50 times).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="gallery">
+        <h2 class="section-title">Moments Together</h2>
+        <div class="gallery">
+          <div
+            class="gallery-item"
+            data-modal="https://images.unsplash.com/photo-1519741497674-611481863552?w=800"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400"
+              alt="Couple"
+            />
+          </div>
+          <div
+            class="gallery-item"
+            data-modal="https://images.unsplash.com/photo-1571668550131-9d8f8b3e7d54?w=800"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1571668550131-9d8f8b3e7d54?w=400"
+              alt="Adventure"
+            />
+          </div>
+          <div
+            class="gallery-item"
+            data-modal="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=400"
+              alt="Travel"
+            />
+          </div>
+          <div
+            class="gallery-item"
+            data-modal="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400"
+              alt="Portrait"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="rsvp">
+        <h2 class="section-title">Will You Join Us?</h2>
+        <form class="rsvp-form" id="rsvpForm">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="guestName" required />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="guestEmail" />
+          </div>
+          <div class="form-group">
+            <label>Number of Guests</label>
+            <select id="guestCount">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3+">3+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Attending Ceremony?</label>
+            <select id="ceremony">
+              <option value="yes">Yes 😊</option>
+              <option value="no">No 😔</option>
+              <option value="maybe">Maybe 🤔</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Attending Reception?</label>
+            <select id="reception">
+              <option value="yes">Yes 🎉</option>
+              <option value="no">No 😔</option>
+              <option value="maybe">Maybe 🤔</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Dietary Restrictions</label>
+            <textarea
+              id="dietary"
+              rows="3"
+              placeholder="Vegetarian, allergies, etc."
+            ></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send My Love 💕</button>
+        </form>
+        <div class="success-message" id="successMsg">
+          🎉 Thank you! Your RSVP has been received! <br />
+          <strong style="font-size: 1.3rem"
+            >We can't wait to celebrate with you!</strong
+          >
+        </div>
+      </section>
+
+      <section class="section" id="details">
+        <h2 class="section-title">Event Details</h2>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+          "
+        >
+          <div class="bio-card">
+            <h3 style="margin-bottom: 15px">📅 Ceremony</h3>
+            <p>
+              <strong>4:00 PM</strong><br />Sunset Beach Chapel<br />123 Ocean
+              Drive<br />Miami, FL 33139
+            </p>
+          </div>
+          <div class="bio-card">
+            <h3 style="margin-bottom: 15px">🍽️ Reception</h3>
+            <p>
+              <strong>6:00 PM</strong><br />Oceanview Pavilion<br />• Cocktail
+              hour<br />• Dinner & dancing
+            </p>
+          </div>
+          <div class="bio-card">
+            <h3 style="margin-bottom: 15px">👗 Dress Code</h3>
+            <p>
+              Beach Formal<br />• Light colors encouraged<br />• Hats welcome!
+            </p>
+          </div>
+          <div class="bio-card">
+            <h3 style="margin-bottom: 15px">🅿️ Parking</h3>
+            <p>
+              • Valet available<br />• Free shuttle from main lot<br />• Arrive
+              30 min early
+            </p>
+          </div>
+        </div>
+        <div
+          style="
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+            border-radius: 25px;
+            margin-top: 30px;
+          "
+        >
+          <h3 style="color: #e91e63; margin-bottom: 20px; font-size: 1.8rem">
+            💝 Our Wish
+          </h3>
+          <p
+            style="
+              font-size: 1.2rem;
+              max-width: 500px;
+              margin: 0 auto;
+              line-height: 1.7;
+            "
+          >
+            Your presence is our greatest gift. For those who insist on
+            celebrating us:
+            <br /><a
+              href="#"
+              style="color: #e91e63; font-weight: 700; text-decoration: none"
+              >Our Registry →</a
+            >
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="imageModal">
+      <button class="close-modal" onclick="closeModal()">×</button>
+      <img id="modalImage" src="" alt="Photo" />
+    </div>
+
+    <!-- FIXED Music Player -->
+    <div class="music-player" id="musicToggle" title="Play wedding song">
+      🎵
+    </div>
+    <div class="music-controls" id="musicControls">
+      <div class="music-title">Our Song: "Perfect" - Ed Sheeran</div>
+      <div class="music-progress" id="musicProgress"></div>
+      <button
+        onclick="toggleMusic()"
+        id="musicPlayBtn"
+        style="
+          background: none;
+          border: none;
+          font-size: 2rem;
+          cursor: pointer;
+          color: var(--text-dark);
+        "
+      >
+        ⏸️
+      </button>
+    </div>
+
+    <!-- Audio with fallback -->
+    <audio id="weddingSong" loop preload="metadata">
+      <!-- Replace with your song URL or use this free romantic piano: -->
+      <source
+        src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+        type="audio/mpeg"
+      />
+      <!-- Fallback: Your browser doesn't support audio -->
+    </audio>
+
+    <script>
+      // ========== FIXED NAVIGATION ==========
+      const navBtns = document.querySelectorAll(".nav-btn");
+      const sections = document.querySelectorAll(".section");
+
+      navBtns.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const targetId = e.currentTarget.dataset.section;
+
+          // Update active button
+          navBtns.forEach((b) => b.classList.remove("active"));
+          e.currentTarget.classList.add("active");
+
+          // Hide all sections
+          sections.forEach((section) => {
+            section.classList.remove("active");
+          });
+
+          // Show target section
+          const targetSection = document.getElementById(targetId);
+          if (targetSection) {
+            targetSection.classList.add("active");
+            targetSection.scrollIntoView({ behavior: "smooth" });
+          }
+
+          // Celebration
+          createConfetti(25);
+        });
+      });
+
+      // ========== COUNTDOWN ==========
+      const weddingDate = new Date("2026-05-26T13:00:00");
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = weddingDate - now;
+
+        if (distance > 0) {
+          const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+          const hours = Math.floor(
+            (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+          );
+          const minutes = Math.floor(
+            (distance % (1000 * 60 * 60)) / (1000 * 60),
+          );
+          const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+          document.getElementById("countdown").innerHTML = `
+                    <div class="countdown-item">
+                        <div style="font-size: 2.5rem; font-weight: 800; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">${days}d</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div style="font-size: 2.5rem; font-weight: 800; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">${hours}h</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div style="font-size: 2.5rem; font-weight: 800; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">${minutes}m</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div style="font-size: 2.5rem; font-weight: 800; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">${seconds}s</div>
+                    </div>
+                `;
+        } else {
+          document.getElementById("countdown").innerHTML =
+            '<div style="font-size: 2rem; color: #4caf50;">Today is the day! 💍</div>';
+        }
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // ========== GALLERY MODAL ==========
+      document.querySelectorAll(".gallery-item").forEach((item) => {
+        item.addEventListener("click", () => {
+          const imgSrc = item.dataset.modal;
+          document.getElementById("modalImage").src = imgSrc;
+          document.getElementById("imageModal").style.display = "flex";
+        });
+      });
+
+      function closeModal() {
+        document.getElementById("imageModal").style.display = "none";
+      }
+
+      // ========== FIXED MUSIC PLAYER ==========
+      const musicToggle = document.getElementById("musicToggle");
+      const musicControls = document.getElementById("musicControls");
+      const audio = document.getElementById("weddingSong");
+      const musicPlayBtn = document.getElementById("musicPlayBtn");
+      let isPlaying = false;
+
+      musicToggle.addEventListener("click", toggleMusic);
+      musicPlayBtn.addEventListener("click", toggleMusic);
+
+      async function toggleMusic() {
+        try {
+          if (isPlaying) {
+            audio.pause();
+            musicToggle.textContent = "🎵";
+            musicToggle.classList.remove("playing");
+            musicPlayBtn.textContent = "▶️";
+          } else {
+            await audio.play();
+            musicToggle.textContent = "⏸️";
+            musicToggle.classList.add("playing");
+            musicPlayBtn.textContent = "⏸️";
+          }
+          isPlaying = !isPlaying;
+          musicControls.style.display = "block";
+        } catch (error) {
+          console.log("Autoplay prevented. Click to play music.");
+          alert("Click the music button to start the wedding song 🎶");
+        }
+      }
+
+      // Audio events
+      audio.addEventListener("play", () => {
+        isPlaying = true;
+        musicToggle.classList.add("playing");
+      });
+      audio.addEventListener("pause", () => {
+        isPlaying = false;
+        musicToggle.classList.remove("playing");
+      });
+
+      // Hide controls after 5 seconds
+      setTimeout(() => {
+        if (!isPlaying) musicControls.style.display = "none";
+      }, 5000);
+
+      // ========== RSVP ==========
+      document.getElementById("rsvpForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        // Simulate submission
+        setTimeout(() => {
+          document.getElementById("rsvpForm").style.display = "none";
+          document.getElementById("successMsg").style.display = "block";
+          createConfetti(50);
+        }, 500);
+      });
+
+      // ========== CONFETTI ==========
+      function createConfetti(count = 30) {
+        const confettiContainer = document.getElementById("confetti");
+        for (let i = 0; i < count; i++) {
+          const piece = document.createElement("div");
+          piece.className = "confetti-piece";
+          piece.style.left = Math.random() * 100 + "vw";
+          piece.style.backgroundColor = `hsl(${Math.random() * 60 + 300}, 70%, ${50 + Math.random() * 30}%)`;
+          piece.style.animationDuration = Math.random() * 3 + 2 + "s";
+          piece.style.animationDelay = Math.random() * 0.5 + "s";
+          confettiContainer.appendChild(piece);
+          setTimeout(() => piece.remove(), 5000);
+        }
+      }
+
+      // Welcome confetti
+      setTimeout(() => createConfetti(20), 800);
+
+      // Click anywhere to close modal
+      document.getElementById("imageModal").addEventListener("click", (e) => {
+        if (e.target === e.currentTarget) closeModal();
+      });
+    </script>
+  </body>
+</html>
